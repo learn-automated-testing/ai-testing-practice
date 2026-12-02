@@ -17,20 +17,20 @@ def age_as_number(df):
 
 
 CONSTRAINTS = {
-    # schema: types and required fields
+    # single-value: missing and type
     "required fields are filled": lambda df: df[["age", "income", "creditScore"]].isna().any(axis=1),
     "age is a number": lambda df: df["age"].notna() & age_as_number(df).isna(),
-    # values: ranges and allowed values
+    # single-value: range (numbers within bounds, categories from a set)
     "age is 18 to 120": lambda df: age_as_number(df).notna() & ~age_as_number(df).between(18, 120),
     "income is not negative": lambda df: df["income"] < 0,
     "credit score is 300 to 850": lambda df: df["creditScore"].notna() & ~df["creditScore"].between(300, 850),
     "city is a known city": lambda df: ~df["city"].isin(KNOWN_CITIES),
-    # uniqueness
+    # multi-value: duplicates (id must also be unique: a duplicate key)
     "id is unique": lambda df: df["id"].duplicated(keep=False),
     "no duplicate records": lambda df: df.drop(columns="id").duplicated(keep="first"),
 }
 
-# Only for labelled data: the label must follow the bank's rule.
+# Only for labelled data. Comparison: the label must correlate with the bank's rule.
 LABEL_CONSTRAINTS = {
     "approved is Yes or No": lambda df: ~df["approved"].isin(["Yes", "No"]),
     "label follows the approval rule": lambda df: (
