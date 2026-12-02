@@ -1,0 +1,5 @@
+# Everything the exercises of the course need. Install with: pip install -r requirements.txt
+requests>=2.32,<3
+pytest>=8,<10
+pandas>=2.2,<4
+scikit-learn>=1.5,<2
